@@ -1,7 +1,8 @@
 ---
-title: AgentSandboxBench 源码精读 01：项目架构与研究目标
-category: Agent Systems
+title: "AgentSandboxBench 源码精读 01：项目架构与研究目标"
+category: "Agent Systems"
 ---
+
 ## 一、学习目标
 
 本系列将通过逐步精读 AgentSandboxBench 源码，理解支撑 AI Agent 运行的底层系统，并逐步掌握系统性能分析、实验设计和项目开发方法。
@@ -9,13 +10,9 @@ category: Agent Systems
 第一课主要解决以下问题：
 
 - AgentSandboxBench 研究的是什么？
-
 - 为什么需要研究 Agent 的底层运行系统？
-
 - 项目由哪些核心模块组成？
-
 - 一次完整的 Agent 实验涉及哪些环节？
-
 - 后续应该按照什么顺序阅读源码？
 
 ## 二、研究背景
@@ -24,43 +21,30 @@ category: Agent Systems
 
 一个典型的 Agent 执行过程包括：
 
-1\. 接收用户任务。
-
-2\. 调用大语言模型进行推理。
-
-3\. 根据推理结果选择工具。
-
-4\. 在运行环境中执行工具。
-
-5\. 获取执行结果。
-
-6\. 将结果反馈给模型。
-
-7\. 重复上述过程，直到任务完成。
+1. 接收用户任务。
+2. 调用大语言模型进行推理。
+3. 根据推理结果选择工具。
+4. 在运行环境中执行工具。
+5. 获取执行结果。
+6. 将结果反馈给模型。
+7. 重复上述过程，直到任务完成。
 
 在这一过程中，除了模型推理，还涉及大量底层系统操作，例如：
 
 - 进程创建与销毁
-
 - 容器初始化
-
 - 文件系统访问
-
 - CPU 调度
-
 - 内存分配
-
 - 网络通信
-
 - 工具执行
-
 - 环境清理
 
 这些操作都会影响 Agent 的端到端性能。
 
 因此，一个值得研究的问题是：
 
-&gt; 当一个 AI Agent 完成一项任务时，时间和计算资源究竟消耗在了哪里？
+> 当一个 AI Agent 完成一项任务时，时间和计算资源究竟消耗在了哪里？
 
 ## 三、什么是 Sandbox
 
@@ -71,17 +55,11 @@ Agent 在执行代码或调用工具时，可能涉及文件读写、软件安�
 常见的隔离技术包括：
 
 | 技术 | 主要特点 |
-
 | --- | --- |
-
 | Process | 进程级执行，启动开销较低 |
-
 | Docker | 基于容器的环境隔离 |
-
 | Podman | 支持无守护进程的容器管理 |
-
 | MicroVM | 基于硬件虚拟化的轻量级虚拟机 |
-
 | Virtual Machine | 具有独立操作系统内核的虚拟化环境 |
 
 不同隔离方案在安全性、启动延迟、资源占用和执行性能方面存在不同的权衡。
@@ -99,13 +77,9 @@ AgentSandboxBench 面向真实 Agent 工作负载，研究和评估底层运行�
 例如：
 
 - 模型推理时间
-
 - 沙箱初始化时间
-
 - 工具执行时间
-
 - 数据传输时间
-
 - 环境清理时间
 
 如果不同阶段存在嵌套或并行执行，就需要避免重复计算时间。
@@ -117,11 +91,8 @@ AgentSandboxBench 面向真实 Agent 工作负载，研究和评估底层运行�
 重点关注：
 
 - CPU 使用情况
-
 - 内存占用
-
 - 磁盘读取与写入
-
 - 不同执行阶段的资源变化
 
 通过将资源样本与执行阶段关联，可以进一步定位系统瓶颈。
@@ -143,7 +114,6 @@ Replay 的基本思想是记录一次真实执行中的工具调用信息，在�
 主要关注两个方面：
 
 - 行为保真度：执行行为与结果是否一致。
-
 - 时间保真度：执行时间与原始执行之间存在多大偏差。
 
 行为一致并不意味着性能表现完全一致，因此需要分别评价。
@@ -153,73 +123,51 @@ Replay 的基本思想是记录一次真实执行中的工具调用信息，在�
 根据第一阶段的源码阅读，可以将项目划分为以下几个核心模块。
 
 | 模块 | 主要职责 |
-
 | --- | --- |
-
-| [run.py](http://run.py) | 统一实验入口 |
-
+| `run.py` | 统一实验入口 |
 | agents/ | Agent 接入与适配 |
-
 | sandbox/ | 沙箱运行环境管理 |
-
 | runtimes/ | 运行事件记录与计时 |
-
 | monitoring/ | 系统资源监控 |
-
 | experiments/ | 实验数据管理 |
-
 | analysis/ | 实验结果分析 |
-
 | configs/ | 实验参数配置 |
-
 | workloads/ | 实验工作负载 |
-
 | schemas/ | 数据结构定义 |
-
 | scripts/ | 辅助脚本 |
-
 | tests/ | 测试代码 |
-
 | docs/ | 项目文档 |
-
 | results/ | 实验输出 |
 
 ## 六、核心源码文件
 
-### 6.1 [run.py](http://run.py)
+### 6.1 `run.py`
 
 整个实验的统一入口。
 
 后续阅读时需要重点关注：
 
 - 命令行参数如何解析？
-
 - 实验配置如何加载？
-
 - 不同实验模式如何选择？
-
 - 各个模块如何被组织和调用？
 
-### 6.2 agents/mini\_swe\_agent/[adapter.py](http://adapter.py)
+### 6.2 `agents/mini_swe_agent/adapter.py`
 
 负责 Agent 与实验框架之间的适配。
 
 重点理解 Agent 如何接收任务、如何调用工具，以及工具执行结果如何返回。
 
-### 6.3 sandbox/[podman.py](http://podman.py)
+### 6.3 `sandbox/podman.py`
 
 负责与 Podman 沙箱环境相关的操作。
 
 重点关注：
 
 - 沙箱创建
-
 - 环境初始化
-
 - 命令执行
-
 - 生命周期管理
-
 - 资源释放
 
 ### 6.4 runtimes/
@@ -228,9 +176,8 @@ Replay 的基本思想是记录一次真实执行中的工具调用信息，在�
 
 重点阅读文件：
 
-- [events.py](http://events.py)
-
-- [timing.py](http://timing.py)
+- `events.py`
+- `timing.py`
 
 需要理解事件是如何记录的，以及不同执行阶段之间的时间关系。
 
@@ -240,15 +187,13 @@ Replay 的基本思想是记录一次真实执行中的工具调用信息，在�
 
 重点阅读文件：
 
-- [preflight.py](http://preflight.py)
-
-- [cgroup.py](http://cgroup.py)
-
-- [sampler.py](http://sampler.py)
+- `preflight.py`
+- `cgroup.py`
+- `sampler.py`
 
 这一部分涉及 Linux 资源管理、cgroup 和周期性采样等知识。
 
-### 6.6 experiments/[store.py](http://store.py)
+### 6.6 `experiments/store.py`
 
 负责实验数据的组织与存储。
 
@@ -260,43 +205,28 @@ Replay 的基本思想是记录一次真实执行中的工具调用信息，在�
 
 重点阅读文件：
 
-- [artifacts.py](http://artifacts.py)
-
-- [summary.py](http://summary.py)
-
-- [runtime.py](http://runtime.py)
-
-- [resources.py](http://resources.py)
-
-- original\_[trace.py](http://trace.py)
-
-- [replay.py](http://replay.py)
-
-- [fidelity.py](http://fidelity.py)
+- `artifacts.py`
+- `summary.py`
+- `runtime.py`
+- `resources.py`
+- `original_trace.py`
+- `replay.py`
+- `fidelity.py`
 
 ## 七、一次实验的逻辑流程
 
 从系统功能的角度，可以将一次实验理解为以下过程：
 
-1\. 启动 [run.py](http://run.py)。
-
-2\. 读取实验配置。
-
-3\. 加载工作负载。
-
-4\. 准备 Agent 和 Sandbox。
-
-5\. 启动运行记录与资源监控。
-
-6\. 执行 Agent 任务。
-
-7\. 记录工具调用和运行事件。
-
-8\. 保存实验数据。
-
-9\. 分析运行时间与资源开销。
-
-10\. 根据实验需要进行 Replay 和 Fidelity 分析。
+1. 启动 `run.py`。
+2. 读取实验配置。
+3. 加载工作负载。
+4. 准备 Agent 和 Sandbox。
+5. 启动运行记录与资源监控。
+6. 执行 Agent 任务。
+7. 记录工具调用和运行事件。
+8. 保存实验数据。
+9. 分析运行时间与资源开销。
+10. 根据实验需要进行 Replay 和 Fidelity 分析。
 
 这是用于理解系统的概念流程，具体函数调用顺序需要在后续源码精读中进一步确认。
 
@@ -304,53 +234,41 @@ Replay 的基本思想是记录一次真实执行中的工具调用信息，在�
 
 进入项目根目录。
 
-\`\`\`bash
-
+```bash
 cd AgentSandboxBench
-
-\`\`\`
+```
 
 ### 8.1 查看项目目录
 
-\`\`\`bash
-
+```bash
 ls -lah
-
-\`\`\`
+```
 
 ### 8.2 查看项目层次结构
 
 如果系统已经安装 tree，可以执行：
 
-\`\`\`bash
-
-tree -L 2 -I '.git|.venv|\_\_pycache\_\_|results'
-
-\`\`\`
+```bash
+tree -L 2 -I '.git|.venv|__pycache__|results'
+```
 
 ### 8.3 查看项目说明
 
-\`\`\`bash
-
-less [README.md](http://README.md)
-
-\`\`\`
+```bash
+less README.md
+```
 
 ### 8.4 查看项目依赖配置
 
-\`\`\`bash
-
+```bash
 cat pyproject.toml
-
-\`\`\`
+```
 
 ### 8.5 查看实验入口
 
-\`\`\`bash
-
-less [run.py](http://run.py)
-
-\`\`\`
+```bash
+less run.py
+```
 
 第一遍阅读的重点是识别模块职责、主要函数和调用关系，暂时不需要深入每一行代码。
 
@@ -389,15 +307,10 @@ Replay 可以减少工作负载变化带来的干扰，使不同系统配置之�
 未来可以进一步研究以下问题：
 
 - 如何降低沙箱冷启动开销？
-
 - 如何减少重复的环境初始化？
-
 - 如何提高多个 Agent 并发运行时的资源利用率？
-
 - 如何设计更加轻量的隔离执行环境？
-
 - 如何在保持隔离能力的前提下实现资源复用？
-
 - 如何建立具有代表性的 Agent 系统性能基准？
 
 这些问题涉及操作系统、计算机体系结构、虚拟化、容器技术和 AI Infrastructure 等多个研究领域。
@@ -408,16 +321,14 @@ Replay 可以减少工作负载变化带来的干扰，使不同系统配置之�
 
 整个项目可以围绕四个核心问题展开：
 
-1\. Agent 在执行什么？
-
-2\. 执行时间消耗在哪里？
-
-3\. 执行过程中使用了哪些系统资源？
-
-4\. 如何重复并验证一次真实执行？
+1. Agent 在执行什么？
+2. 执行时间消耗在哪里？
+3. 执行过程中使用了哪些系统资源？
+4. 如何重复并验证一次真实执行？
 
 后续将围绕这些问题，逐步深入各个模块的源码实现。
 
 ---
 
-下一课：Python 环境与依赖管理
+下一课：[Python 环境与依赖管理](/notes/2026-12-16-python-env.html)
+
