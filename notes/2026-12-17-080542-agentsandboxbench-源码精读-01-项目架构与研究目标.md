@@ -1,8 +1,7 @@
 ---
-title: "AgentSandboxBench 源码精读 01：项目架构与研究目标"
-category: "Agent Systems"
+title: ASB01：项目架构与研究目标
+category: Agent Systems
 ---
-
 ## 一、学习目标
 
 本系列将通过逐步精读 AgentSandboxBench 源码，理解支撑 AI Agent 运行的底层系统，并逐步掌握系统性能分析、实验设计和项目开发方法。
