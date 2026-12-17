@@ -1,0 +1,52 @@
+media: uploads
+
+content:
+  - name: notes
+    label: 学习笔记
+    type: collection
+    path: notes
+    filename: '{year}-{month}-{day}-{hour}{minute}{second}-{primary}.md'
+    fields:
+      - name: title
+        label: 笔记标题
+        type: string
+        required: true
+
+      - name: category
+        label: 笔记分类
+        type: string
+
+      - name: body
+        label: 笔记正文
+        type: rich-text
+
+  - name: papers
+    label: 论文阅读
+    type: collection
+    path: papers
+    filename: '{year}-{month}-{day}-{hour}{minute}{second}-{primary}.md'
+    fields:
+      - name: title
+        label: 论文标题
+        type: string
+        required: true
+
+      - name: category
+        label: 研究方向
+        type: string
+
+      - name: authors
+        label: 论文作者
+        type: string
+
+      - name: venue
+        label: 发表会议与年份
+        type: string
+
+      - name: source
+        label: 论文原文链接
+        type: string
+
+      - name: body
+        label: 论文阅读笔记
+        type: rich-text
