@@ -1,0 +1,86 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Wei's Lab · Exploring the Systems Behind AI</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:68px}body{margin:0;background:var(--bg);color:var(--fg);--bg:#060609;--fg:#fafafd;--sub:#b5b4c1;--purple:#ac87ff;font:16px/1.7 Arial,"Microsoft Yahei",sans-serif}body.light,.paper{--fg:#15151c;--bg:#f6f6fa;--sub:#525260;--purple:#6939ce}body.light .paper{--bg:white}a,button{cursor:pointer;color:inherit;text-decoration:none}button,input{background:none;border:none;font:inherit;color:inherit}button{padding:5px}a:hover,button:hover,em{color:var(--purple)}em{font-style:normal}header{position:fixed;inset:0 0 auto;z-index:4;background:color-mix(in srgb,var(--bg) 83%,transparent);backdrop-filter:blur(20px);border-bottom:1px solid #9992}header>div,nav,.tools,.logo,.actions{display:flex;align-items:center;gap:clamp(12px,2vw,34px)}header>div{height:68px;justify-content:space-between;width:89%;margin:auto;font-size:14px}.logo{font:bold 21px Arial;letter-spacing:-1px;gap:9px}.tools{gap:14px}.tools svg{display:block;width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7}#menu{display:none}#home{height:133svh}.stage{position:sticky;top:0;height:100svh;min-height:560px;display:flex;align-items:center;overflow:hidden}.intro{position:relative;margin:3% 0 0 8%;pointer-events:none}.intro a{pointer-events:auto}h1,h2,h3,p{margin:0}h1{font-size:clamp(52px,6.35vw,118px);line-height:1.01;letter-spacing:-.062em;font-weight:650}h1 span{background:linear-gradient(110deg,#c5afff,#8b5cf6 82%);background-clip:text;color:transparent}.intro p{font-size:clamp(17px,1.48vw,25px);letter-spacing:.045em;margin:26px 0 34px;color:var(--sub)}.actions{gap:14px}.actions a{border-radius:30px;padding:11px 25px;font-size:15px;border:1px solid #8887}.actions a:first-child{background:#8451ea;color:white;border-color:transparent}.actions a:hover{transform:translateY(-2px);box-shadow:0 4px 30px #895bf645}canvas{position:absolute;width:70%;height:100%;left:37%;mask-image:linear-gradient(90deg,transparent,#000 21%)}.down{position:absolute;bottom:4%;left:50%;translate:-50%;font:12px monospace;letter-spacing:2px;color:var(--sub);text-align:center}.down:after{content:'';display:block;width:9px;height:9px;border:solid currentColor;border-width:0 1px 1px 0;rotate:45deg;margin:10px auto}
+section:not(#home),footer{background:var(--bg);color:var(--fg);padding:clamp(68px,9vw,145px) 9%}small{color:var(--purple);font:14px monospace;letter-spacing:2px}h2{font-size:clamp(35px,4.6vw,80px);letter-spacing:-.05em;line-height:1.2;margin:15px 0 42px}section p,footer p,dialog p{color:var(--sub);max-width:780px;font-size:18px;line-height:1.95}.pair,.cols{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}.cols{grid-template-columns:repeat(3,1fr)}h3{font-size:25px;margin:12px 0}.cols article{border-top:1px solid #8886;padding:16px 0}.pair button{border-radius:22px;padding:36px;background:linear-gradient(135deg,#211643,#080912);color:white;text-align:left;overflow-wrap:anywhere}.pair button:last-child{background:linear-gradient(125deg,#171921,#303548)}.pair p{color:#cdc9dc}.pair button:hover{transform:translateY(-4px)}details,.row{border-bottom:1px solid #8885;padding:22px 0}summary,.row{cursor:pointer;font-size:20px}.row{display:flex;justify-content:space-between;width:100%;text-align:left;gap:16px;align-items:center}.row:after{content:'+';font:24px monospace;color:var(--purple)}details p{margin:14px 0}dialog{color:var(--fg);background:var(--bg);width:min(640px,92%);border:1px solid #8886;border-radius:22px;padding:32px;max-height:80vh}dialog::backdrop{background:#06040caa;backdrop-filter:blur(8px)}#close{float:right;font-size:24px}input{width:84%;padding:10px;outline-color:#8b5cf6}footer{border-top:1px solid #8884}footer a{display:inline-block;margin-top:32px}
+@media(max-width:960px){nav{display:none}nav.show{display:grid;position:absolute;top:68px;left:0;width:100%;padding:24px;background:var(--bg)}#menu{display:block}.cols,.pair{grid-template-columns:1fr}}
+@media(max-width:740px){.stage{align-items:flex-start;min-height:660px}.intro{margin:0;padding-top:max(93px,13svh);text-align:center;width:100%}h1{font-size:min(11.8vw,7svh)}.intro p{margin:14px 0 18px;font-size:16px}.actions{justify-content:center}.actions a{padding:8px 20px}canvas{left:-18%;width:136%;height:51%;top:48%;mask-image:linear-gradient(transparent,#000 15%)}.down{display:none}.tools{gap:6px}.pair button{padding:23px}.row,summary{font-size:17px}.logo{font-size:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#home{height:100svh}}
+</style>
+<header><div><a href="#home" class="logo"><svg width="31" height="28" viewBox="0 0 35 28" fill="none" stroke="#9868ff" stroke-width="4.5" stroke-linejoin="round"><path d="M2 4L10 24L18 4L25 24L33 4"/></svg>Wei's Lab</a><nav></nav><div class="tools"><button id="search" aria-label="搜索 Search"><svg><circle cx="8" cy="8" r="6.3"/><path d="M13 13L19 19"/></svg></button><button id="lang">EN</button><button id="theme" aria-label="明暗切换 Theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 0v4m0 16v4M0 12h4m16 0h4M3 3l3 3m12 12 3 3M3 21l3-3M18 6l3-3"/></svg></button><button id="menu" aria-label="菜单 Menu">☰</button></div></div></header>
+<section id="home"><div class="stage"><canvas></canvas><div class="intro"><h1>Exploring<br>the Systems<br><span>Behind AI.</span></h1><p id="tag"></p><div class="actions"></div></div><a href="#about" class="down">SCROLL</a></div></section>
+<main></main><dialog><button id="close" aria-label="关闭 Close">×</button><div id="content"></div></dialog>
+<script>
+const $=s=>document.querySelector(s),nav=$('nav'),modal=$('dialog'),out=$('#content')
+let en=false
+const t=(a,b)=>en?b:a
+const topics=['Agent Systems','Computer Architecture','Operating Systems','AI Infrastructure','Programming','Engineering Tools','Research']
+function render(){
+document.documentElement.lang=t('zh-CN','en');$('#lang').textContent=t('EN','中')
+const links=t(['首页','博客','知识库','科研项目','论文阅读','关于我'],['Home','Blog','Library','Projects','Papers','About'])
+nav.innerHTML=['home','blog','library','projects','papers','about'].map((k,i)=>'<a href="#'+k+'">'+links[i]+'</a>').join('')
+$('#tag').textContent=t('探索支撑智能体运行的底层系统。','Research · Engineering · Learning')
+$('.actions').innerHTML='<a href="#projects">'+t('探索项目','View projects')+'</a><a href="#blog">'+t('阅读博客','Read blog')+'</a>'
+const data=[
+['AgentSandboxBench',t('一个 Agent 任务从启动到结束，时间都花在了哪里？','Where does an agent task spend its time?'),t('从实验入口追踪任务配置、沙箱启动和工具调用。记录各阶段的起止时间，区分首次启动与复用环境的开销。','Trace configuration, sandbox startup and tool calls. Compare cold starts with reused environments by timing each stage.')],
+['gem5 · RISC-V',t('线程翻倍，程序能快多少？','How much faster is twice the thread count?'),t('固定数组长度为 65,536，分别用 1、2、4、8 个线程求和。先核对校验值 8,421,376，再用 simTicks 除以 simFreq 得到模拟时间。用单线程时间除以各组时间，即可比较加速比。','Sum 65,536 values with 1, 2, 4 and 8 threads. Check the sum of 8,421,376. Divide simTicks by simFreq for simulated seconds, then divide the single-thread time by each run time.')],
+[t('Python 环境与依赖管理','Python environments and dependencies'),'AgentSandboxBench · 02',t('激活虚拟环境后，终端仍可能找不到 uv。先用 which uv 确认命令来源，再用 python -c "import sys; print(sys.executable)" 检查项目解释器。两条路径分别回答了谁在管理依赖、谁在执行代码。','Check which uv to identify the package manager. Run python -c "import sys; print(sys.executable)" to see which interpreter executes the code. These can live in different environments.')],
+[t('项目架构与研究目标','Architecture and research goals'),'AgentSandboxBench · 01',t('读源码前，先画出一次任务的执行路径。谁定义任务？谁准备运行环境？谁记录结果？带着这三个问题阅读入口文件，再沿调用关系找到对应的实现。','Sketch the path of one task. Who defines it, who prepares the environment and who records results? Follow each call from the entry point to its implementation.')],
+[t('论文阅读','Papers'),t('阅读提纲','Reading guide'),t('论文笔记待补充。阅读系统论文时，重点记录工作负载、对照组、测量指标和结论适用的条件。','Paper notes are forthcoming. The reading guide covers workloads, baselines, metrics and limits of each result.')]]
+let list=t(['AgentSandboxBench 源码精读 · Agent Runtime · 沙箱技术 · Agent 性能分析','计算机体系结构 · gem5 · RISC-V · Cache 一致性','Linux · 进程与线程 · 内存管理 · 容器与虚拟化','大模型推理 · GPU 系统 · 分布式系统','Python · C/C++ · Rust','Git · Docker · VS Code · AI 编程工具','论文阅读方法 · 实验设计 · 学术写作'],['AgentSandboxBench · Agent Runtime · Sandboxing · Performance','Architecture · gem5 · RISC-V · Cache coherence','Linux · Processes and threads · Memory · Virtualization','Inference · GPU systems · Distributed systems','Python · C/C++ · Rust','Git · Docker · VS Code · AI coding tools','Reading papers · Experiment design · Academic writing'])
+const row=i=>'<button class="row" data-i="'+i+'">'+data[i][0]+'</button>'
+const sec=(id,label,title,html,paper='')=>'<section id="'+id+'" class="'+paper+'"><small>'+label+'</small><h2>'+title+'</h2>'+html+'</section>'
+$('main').innerHTML=sec('about','WEI’S LAB',t('关于我','About me'),'<p>'+t('我在这里记录自己研究计算机系统的过程。从用 gem5 模拟多核处理器，到跟踪智能体在沙箱中的一次工具调用，我关心的是怎样设计实验，找出真正影响性能的那一步。','I document my work on computer systems, from multicore simulation in gem5 to tracing a tool call in a sandbox. My focus is designing experiments that isolate performance bottlenecks.')+'</p>','paper')+
+sec('research','RESEARCH',t('研究方向','Research interests'),'<div class="cols">'+[0,1,3].map((i,j)=>'<article><h3>'+topics[i]+'</h3><p>'+t(['沙箱启动与工具执行如何影响任务延迟？','多核共享数据时，缓存一致性会带来多少通信开销？','怎样区分模型推理时间与系统等待时间？'],['How does sandbox startup affect task latency?','How much traffic does cache coherence generate?','How can we separate inference from system wait time?'])[j]+'</p></article>').join('')+'</div>')+
+sec('projects','PROJECTS',links[3],'<div class="pair">'+data.slice(0,2).map(([a,b],i)=>'<button data-i="'+i+'"><h3>'+a+'</h3><p>'+b+'</p></button>').join('')+'</div>','paper')+
+sec('library','LIBRARY',links[2],topics.map((a,i)=>'<details '+(!i?'open':'')+'><summary>'+a+'</summary><p>'+list[i]+'</p>'+(!i?'<p>'+t('精读进度 · 2 / 24 课','Reading progress · 2 / 24')+'</p>'+row(3)+row(2):i==1?row(1):i==6?row(4):'')+'</details>').join(''))+
+sec('blog','BLOG',t('最新博客','Latest notes'),'<p>AgentSandboxBench · '+t('源码精读摘要','Reading notes')+'</p>'+row(2)+row(3)+'<div id="papers">'+row(4)+'</div>','paper')+
+'<footer><small>CONTACT</small><h2>'+t('联系方式','Contact')+'</h2><p>'+t('邮箱和 GitHub 地址待补充。','Email and GitHub links coming soon.')+'</p><a href="#home">Wei’s Lab · '+t('返回顶部','Back to top')+'</a></footer>'
+document.onclick=e=>{let b=e.target.closest('[data-i]');if(b){let [a,c,d]=data[b.dataset.i];out.innerHTML='<small>'+c+'</small><h3>'+a+'</h3><p>'+d+'</p>';modal.showModal()}if(!e.target.closest('#menu'))nav.classList.remove('show')}
+$('#search').onclick=()=>{out.innerHTML='<input type="search" placeholder="'+t('搜索项目、文章与分类','Search projects, notes and topics')+'"><div></div>';let inp=$('input');inp.oninput=()=>{let match=a=>a.toLowerCase().includes(inp.value.trim().toLowerCase());out.lastChild.innerHTML=(data.map((d,i)=>match(d.join(' '))?row(i):'').join('')+topics.map((a,i)=>match(a+list[i])?'<a class="row" href="#library" onclick="document.querySelectorAll(\'details\')['+i+'].open=true;this.closest(\'dialog\').close();document.querySelectorAll(\'details\')['+i+'].scrollIntoView();return false">'+a+'</a>':'').join(''))||t('没有匹配结果','No results')};inp.oninput();modal.showModal();inp.focus()}
+}
+$('#menu').onclick=()=>nav.classList.toggle('show');$('#lang').onclick=()=>{en=!en;render()};$('#theme').onclick=()=>document.body.classList.toggle('light');$('#close').onclick=()=>modal.close();render()
+const cv=$('canvas'),c=cv.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
+let mx=0,my=0,last=-100,ang=.64,seed=14
+onpointermove=e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5}
+function rand(){seed=seed*16807%2147483647;return seed/2147483647}
+function frame(ms){
+requestAnimationFrame(frame);if(ms-last<32||scrollY>innerHeight*1.4)return;last=ms
+let w=cv.clientWidth,h=cv.clientHeight,r=Math.min(devicePixelRatio,2),s=Math.min(w/750,h/610),t=reduce?0:ms/1000,k=reduce?0:Math.min(1,scrollY/innerHeight*3)
+if(cv.width!=Math.round(w*r)||cv.height!=Math.round(h*r)){cv.width=Math.round(w*r);cv.height=Math.round(h*r)}
+c.setTransform(r,0,0,r,0,0);c.clearRect(0,0,w,h);c.translate(w*.5,h*.53);c.scale(s*(1+k*.12),s*(1+k*.12))
+ang+=((.64+Math.sin(t*.42)*.055+(reduce?0:mx*.28))-ang)*.08
+let a=Math.cos(ang),b=Math.sin(ang),v=.49+(reduce?0:my*.1),p=(x,y,z)=>[x*a-y*b,(x*b+y*a)*v-z],light=document.body.classList.contains('light')
+function path(pts,f,l,d=1){c.beginPath();pts.forEach(q=>c.lineTo(...q));if(f){c.closePath();c.fillStyle=f;c.fill()}if(l){c.lineWidth=d;c.strokeStyle=l;c.stroke()}}
+function grad(...colors){let g=c.createLinearGradient(-200,-60,200,40);colors.forEach((x,i)=>g.addColorStop(i/(colors.length-1),x));return g}
+function glow(x,y,r,col){let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,'#792aff00');c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2)}
+function dot([x,y],r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+glow(0,0,360,'#7020ff50');seed=123
+for(let i=0;i<380;i++){let x=rand()*890-445,y=rand()*660-330+Math.sin(i+t*.55)*10;dot([x,y],rand()*1.4,'rgba(161,113,255,'+(.4+.36*Math.sin(i+t))+')')}
+for(let j=0;j<4;j++)for(let i=-14;i<=14;i++){
+let side=(x,y)=>p(...[[x,y],[-x,y],[y,x],[y,-x]][j],-75),m=182+rand()*95,n=i*10,q=n*1.65,L=330+rand()*340,A=side(140,n),B=side(m,n),C=side(m+Math.abs(n-q),q),D=side(L,q)
+path([A,B,C,D],null,i%4?'#8958fa55':'#a17affaa',i%3?.8:1.5);dot(D,2,'#a584ed')
+if(i%3==0){let u=(t*.24+rand())%1,E=C.map((x,h)=>x+(D[h]-x)*u);glow(...E,10,'#9844ff');dot(E,1.6,'#fff')}
+}
+function chip(R,z,H,face,edge){
+let ring=h=>[[-R,-R],[R,-R],[R,R],[-R,R]].map(([x,y])=>p(x,y,h)),T=ring(z),B=ring(z-H)
+for(let j=1;j<=2;j++)path([T[j],T[j+1],B[j+1],B[j]],grad('#130e23','#645689','#151322','#090713','#574675'),'#ac87ff99')
+path(T,face,edge,1.5)
+}
+let metal=grad('#110f1f','#363149','#141326','#39354d','#100d20')
+chip(173,-53,24,metal,'#a892e0')
+for(let i=-163;i<166;i+=6)for(let j of [0,1]){let f=(u,z)=>j?p(i,u,z):p(u,i,z);path([f(150,-52),f(173,-52),f(173,-70)],null,'#cab9ffaa',2)}
+for(let j=0;j<3;j++){
+let z=-33+j*23+k*j*28
+c.shadowColor='#833cff';c.shadowBlur=22;chip(146,z,8,'#7135ec','#d2bfff');c.shadowBlur=0;chip(148,z+6,7,metal,'#ad8fff')
+for(let i=-140;i<142;i+=8)for(let l of [0,1])path([l?p(i,148,z):p(148,i,z),l?p(i,148,z+6):p(148,i,z+6)],null,'#ede0ff99',2)
+}
+let z=62+Math.sin(t*1.2)*5+k*117
+glow(0,0,175,'#a267ffbb')
+chip(137,z-22,6,'#905eff','#e0ceff');chip(139,z,23,metal,'#daccff')
+chip(132,z+1,1,grad('#241e37','#12101f','#211a36','#120f1e'),'#82769b')
+c.save();c.transform(a,b*v,-b,a*v,0,-z-2)
+for(let i=0;i<1100;i++){let x=rand()*250-125,y=rand()*250-125;if(Math.abs(x)>74||Math.abs(y)>74){c.fillStyle='#b5a2fe30';c.fillRect(x,y,rand()*6,1)}}
+c.strokeStyle='#a998d480';c.strokeRect(-78,-78,156,156);c.lineJoin='round';c.shadowColor='#8744ff';c.shadowBlur=18;path([[-54,-36],[-28,38],[0,-36],[28,38],[54,-36]],null,'#ede6ff',13);c.restore()
+}
+requestAnimationFrame(frame)
+</script></html>
