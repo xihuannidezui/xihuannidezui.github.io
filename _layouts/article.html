@@ -1,14 +1,130 @@
 <!doctype html>
-<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{ page.title | escape }} · Wei’s Lab</title>
 <style>
-*{box-sizing:border-box}body{margin:auto;padding:0 6% 100px;max-width:1000px;font:17px/1.95 system-ui,sans-serif;color:#191729;background:#fafaff;overflow-wrap:anywhere;--ac:#6939ce}nav,footer{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:24px 0;border-bottom:1px solid #8884;font-size:15px}nav strong{font-size:21px;letter-spacing:-1px}a{color:var(--ac);text-decoration:none}a:hover{text-decoration:underline}h1{font-size:clamp(32px,5vw,54px);line-height:1.25;letter-spacing:-.04em;margin:14px 0 24px}h2{margin:42px 0 14px;font-size:25px}small{display:block;color:var(--ac);margin-top:58px;font:14px monospace;letter-spacing:.12em}p{margin:18px 0}pre,code{background:#8882;border-radius:6px;padding:3px}pre{padding:18px;overflow:auto}pre code{background:none}img,video{max-width:100%}blockquote{margin:22px 0;border-left:3px solid #8b5cf6;padding-left:20px}table{display:block;overflow:auto;border-collapse:collapse}td,th{border:1px solid #8886;padding:6px 12px}.item{display:block;padding:16px 0;border-bottom:1px solid #8884;font-size:19px;font-weight:600}.item span,.meta{display:block;color:#64617a;font-size:15px;font-weight:400}input{width:100%;padding:14px 18px;border-radius:12px;border:1px solid #8886;font:inherit;background:transparent;color:inherit}footer{margin-top:64px} @media(prefers-color-scheme:dark){body{background:#0d0c14;color:#eeeef6;--ac:#bf9cff}.item span,.meta{color:#b6b3c7}}
-</style>
-<nav><a href="/"><strong>Wei’s Lab</strong></a><div><a href="/reading.html#notes">学习笔记</a>　<a href="/reading.html#papers">论文阅读</a></div></nav>
-<main>
-<small>{% if page.group == "papers" %}PAPER NOTES{% elsif page.group == "notes" %}STUDY NOTES{% else %}LIBRARY{% endif %}</small>
+*{box-sizing:border-box}html{scroll-padding-top:92px;--bg:#fff;--ink:#191923;--muted:#626375;--accent:#6936ca;--soft:#f3efff;--line:#e5e5ee;--panel:#f8f8fc}
+html[data-night]{--bg:#121219;--ink:#eaeaf5;--muted:#b4b4c6;--accent:#c0a4ff;--soft:#302441;--line:#31313c;--panel:#1b1b25}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 system-ui,"Microsoft Yahei",sans-serif;overflow-wrap:anywhere}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+header,footer,.bar,.tools{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{height:68px;position:sticky;top:0;z-index:8;background:var(--bg);border-bottom:1px solid var(--line);padding:0 4vw;font-size:15px}
+header strong{font:bold 21px Arial;letter-spacing:-1px;color:var(--ink)}header strong b{color:var(--accent);margin-right:9px}
+button,input{color:inherit;font:inherit;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 12px}button,summary{cursor:pointer;font-size:14px}button:hover{border-color:var(--accent)}input{width:100%;padding:12px 18px}
+#meter{position:absolute;height:3px;background:#8b5cf6;left:0;bottom:-1px}
+.grid{max-width:1500px;display:grid;grid-template-columns:minmax(185px,1fr) minmax(0,750px) minmax(195px,1fr);gap:4vw;margin:auto;padding:48px 4vw 90px}
+aside{font-size:14px;line-height:1.6;color:var(--muted);align-self:start;position:sticky;top:98px;max-height:calc(100vh - 120px);overflow:auto}
+aside summary{font-weight:700;color:var(--ink);padding:8px}aside a{display:block;color:inherit;padding:6px 10px;border-radius:7px}aside a.on,aside a:hover{background:var(--soft);color:var(--accent);text-decoration:none}
+aside .sub{margin-left:14px;font-size:13px}aside h4{margin:18px 9px 6px;font-size:13px}
+.meta,small{font-size:14px;color:var(--muted)}small{color:var(--accent);font-weight:650;letter-spacing:.08em}
+h1,h2,h3{line-height:1.43;letter-spacing:-.03em}h1{font-size:clamp(29px,3vw,43px);margin:12px 0 14px}h2{margin:50px 0 18px;font-size:26px;border-top:1px solid var(--line);padding-top:22px}h3{margin-top:32px;font-size:21px}
+p{margin:16px 0}li>p{margin:4px 0}ol,ul{padding-left:1.55em}li::marker{color:var(--accent)}blockquote{margin:24px 0;background:var(--soft);padding:1px 22px;border-left:3px solid #9164ed;border-radius:0 12px 12px 0}
+img,video,svg{max-width:100%;height:auto}table{border-collapse:collapse;width:100%;font-size:16px}th,td{padding:10px 14px;text-align:left;border:1px solid var(--line);min-width:100px}th,tr:nth-child(even){background:var(--panel)}.wide{overflow:auto;margin:22px 0}
+code{font: .9em/1.7 Consolas,monospace;background:var(--soft);border-radius:5px;padding:2px 4px}
+pre,.bar{background:#181827;color:#edeaff;margin:0}pre{padding:18px;overflow:auto;border-radius:0 0 14px 14px;font-size:16px}pre code{background:none;padding:0}.bar{border-radius:14px 14px 0 0;padding:8px 16px;border-bottom:1px solid #ffffff22;font:14px monospace;margin-top:22px}.bar button{background:#313144;border-color:#56566c}
+.k,.kn,.kd,.nb,.hljs-keyword,.hljs-built_in{color:#cda6ff}.s,.s1,.s2,.hljs-string{color:#98e5be}.c,.c1,.hljs-comment{color:#a7afc6}.mi,.nf,.hljs-number,.hljs-title{color:#91cfff}
+footer{margin-top:52px;padding-top:22px;border-top:1px solid var(--line);flex-wrap:wrap;font-size:15px}footer a{max-width:48%}
+.catalog{max-width:910px;padding:55px 5vw 90px;margin:auto}.catalog input{margin-top:22px}.item{display:block;border-bottom:1px solid var(--line);padding:18px 10px;color:var(--ink);font-size:19px;font-weight:600}.item:hover{background:var(--panel);text-decoration:none;color:var(--accent)}.item span{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+[hidden]{display:none!important}
+@media(max-width:1050px){.grid{display:flex;flex-direction:column;gap:10px;padding:24px 5vw 70px}aside{position:static;width:100%;background:var(--panel);border-radius:10px;max-height:46vh}main{order:3;width:100%;padding-top:16px}header{height:60px}h2{font-size:23px}body{font-size:16px}}
+@media(max-width:560px){.tools{gap:10px;font-size:14px}header strong{font-size:18px}header strong b{display:none}header button{padding:5px 8px}footer a{max-width:100%}}
+@media print{header,aside,footer,.bar{display:none}.grid{display:block;padding:0}pre{white-space:pre-wrap}}
+</style></head>
+<body id="top"><header><a href="/"><strong><b>W</b>Wei’s Lab</strong></a><div class="tools"><a href="/reading.html#notes">学习笔记</a><a href="/reading.html#papers">论文阅读</a><button id="mode">暗色</button></div><div id="meter"></div></header>
+<script>
+const one=s=>document.querySelector(s),many=s=>Array.from(document.querySelectorAll(s))
+function theme(dark){document.documentElement.toggleAttribute('data-night',dark);one('#mode').textContent=dark?'浅色':'暗色'}
+theme(matchMedia('(prefers-color-scheme: dark)').matches)
+try{if(localStorage.labTheme)theme(localStorage.labTheme==='dark')}catch{}
+one('#mode').onclick=()=>{theme(!document.documentElement.hasAttribute('data-night'));try{localStorage.labTheme=document.documentElement.hasAttribute('data-night')?'dark':'light'}catch{}}
+</script>
+{% if page.group == "notes" or page.group == "papers" %}
+<div class="grid">
+<aside><details id="side" open><summary>{% if page.group == 'papers' %}论文阅读{% else %}学习笔记{% endif %}</summary><div id="lessons">
+{% for e in site.pages %}{% if e.group == page.group %}
+<a href="{{ e.url | relative_url | escape }}" data-cat="{{ e.category | escape }}" data-series="{{ e.series | escape }}" data-num="{{ e.order | escape }}">{{ e.title | escape }}</a>
+{% endif %}{% endfor %}
+</div></details></aside>
+<main><small>{{ page.category | default: 'Wei’s Lab' | escape }}</small>
 <h1>{{ page.title | escape }}</h1>
-<div class="meta">{{ page.category | escape }} {{ page.venue | escape }} {{ page.authors | escape }}</div>
-{% if page.source and page.source contains 'https://' %}{% assign prefix = page.source | slice: 0,8 %}{% if prefix == 'https://' %}<a href="{{ page.source | escape }}">阅读原文</a>{% endif %}{% endif %}
+<div class="meta">{{ page.authors | escape }} {{ page.venue | escape }} <span id="time"></span></div>
+{% assign prefix = page.source | slice: 0,8 %}{% if prefix == 'https://' %}<a href="{{ page.source | escape }}">阅读原文</a>{% endif %}
+<article>{{ content }}</article>
+<footer id="turn"></footer><footer><a href="/reading.html">全部笔记与论文</a><a href="#top">返回顶部</a></footer></main>
+<aside><details id="outline" open><summary>本页大纲</summary><div id="toc"></div></details></aside>
+</div>
+<script>
+const make=(tag,str)=>{const x=document.createElement(tag);x.textContent=str;return x}
+const root=one('article')
+const lessons=many('#lessons a')
+function info(a){
+ const m=a.textContent.match(/^(.*?)\s*(?:源码精读|第)?\s*(\d{1,3})(?:课)?\s*[：:·.\-]/)
+ return {name:a.dataset.series||m?.[1]?.trim()||a.dataset.cat||'其他',order:Number(a.dataset.num||m?.[2]||99999)}
+}
+lessons.sort((a,b)=>info(a).name.localeCompare(info(b).name,'zh')||info(a).order-info(b).order||a.href.localeCompare(b.href))
+let group=''
+for(const a of lessons){
+ const {name}=info(a)
+ if(name!==group){one('#lessons').append(make('h4',name));group=name}
+ one('#lessons').append(a)
+ if(decodeURI(a.pathname)===decodeURI(location.pathname)){a.className='on';a.setAttribute('aria-current','page')}
+}
+const active=one('#lessons .on')
+if(active){
+ const series=lessons.filter(x=>info(x).name===info(active).name)
+ for(const d of [-1,1]){
+ const dest=series[series.indexOf(active)+d];if(!dest)continue
+ const link=make('a',(d<0?'上一篇 · ':'下一篇 · ')+dest.textContent)
+ link.href=dest.href;one('#turn').append(link)
+ }}
+if(!one('#turn').children.length)one('#turn').hidden=true
+const headings=many('article h2,article h3')
+const anchors=headings.map((h,i)=>{
+ if(!h.id)h.id='section-'+i
+ const a=make('a',h.textContent);a.href='#'+encodeURIComponent(h.id)
+ if(h.tagName==='H3')a.className='sub'
+ a.onclick=()=>{if(innerWidth<=1050)one('#outline').open=false}
+ one('#toc').append(a);return a
+})
+if(!headings.length)one('#outline').hidden=true
+if(innerWidth<=1050){one('#side').open=false;one('#outline').open=false}
+one('#time').textContent='约 '+Math.max(1,Math.ceil(root.innerText.replace(/\s/g,'').length/420))+' 分钟阅读'
+let last=-1
+function track(){
+ const end=Math.max(1,document.documentElement.scrollHeight-innerHeight)
+ one('#meter').style.width=Math.min(100,100*scrollY/end)+'%'
+ let i=0;while(i+1<headings.length&&headings[i+1].getBoundingClientRect().top<130)i++
+ if(i!==last&&anchors.length){anchors[last]?.classList.remove('on');anchors[i].classList.add('on');last=i
+ const box=one('#outline').parentElement,el=anchors[i]
+ if(innerWidth>1050&&el.offsetHeight&&(el.getBoundingClientRect().bottom>box.getBoundingClientRect().bottom||el.getBoundingClientRect().top<box.getBoundingClientRect().top))box.scrollTop+=el.getBoundingClientRect().top-box.getBoundingClientRect().top-100
+ }}
+addEventListener('scroll',track,{passive:true});addEventListener('resize',track);track()
+for(const t of many('article table')){const box=make('div','');box.className='wide';t.before(box);box.append(t)}
+function lib(url){return new Promise((yes,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/'+url;s.onload=yes;s.onerror=no;document.head.append(s)})}
+const diagrams=[],plain=[]
+for(const pre of many('article pre')){
+ const code=pre.querySelector('code')||pre
+ const lang=([code,pre,pre.closest('[class*="language-"]')].map(x=>x?.className||'').join(' ').match(/language-([\w+-]+)/)||[])[1]||'text'
+ const raw=code.textContent.replace(/\n$/,'')
+ const bar=make('div',lang.toUpperCase()),copy=make('button','复制代码')
+ bar.className='bar';bar.append(copy);pre.before(bar)
+ copy.onclick=async()=>{try{await navigator.clipboard.writeText(raw);copy.textContent='已复制'}catch{const r=document.createRange();r.selectNodeContents(code);getSelection().removeAllRanges();getSelection().addRange(r);copy.textContent='已选中，请手动复制'}setTimeout(()=>copy.textContent='复制代码',2200)}
+ if(lang==='mermaid')diagrams.push({raw,pre})
+ else if(!code.querySelector('span')&&code!==pre)plain.push(code)
+}
+if(plain.length)lib('@highlightjs/cdn-assets@11.11.1/highlight.min.js').then(()=>plain.forEach(c=>hljs.highlightElement(c))).catch(()=>{})
+if(diagrams.length)lib('mermaid@11.12.2/dist/mermaid.min.js').then(async()=>{
+ mermaid.initialize({startOnLoad:false,securityLevel:'strict',theme:document.documentElement.hasAttribute('data-night')?'dark':'default',suppressErrorRendering:true})
+ for(const [i,{raw,pre}] of diagrams.entries()){try{const {svg}=await mermaid.render('diagram'+i,raw);const box=make('div','');box.className='wide';box.innerHTML=svg;pre.after(box)}catch{}}
+}).catch(()=>{})
+if(root.querySelector('script[type^="math/tex"],.math')||/\$[^$\n]+\$|\\\(|\\\[/.test(root.textContent)){
+ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]},options:{enableMenu:false}}
+ for(const x of many('article script[type^="math/tex"]')){let b=x.type.includes('display');x.replaceWith(document.createTextNode((b?'\\[':'\\(')+x.textContent+(b?'\\]':'\\)')))}
+ lib('mathjax@3.2.2/es5/tex-chtml.js').catch(()=>{})
+}
+</script>
+{% else %}
+<main class="catalog"><small>WEI’S LAB · LIBRARY</small><h1>{{ page.title | escape }}</h1>
 {{ content }}
-</main><footer><a href="/reading.html">全部文章</a><a href="/">返回首页</a></footer></html>
+<footer><a href="/">返回首页</a><a href="#top">返回顶部</a></footer></main>
+{% endif %}
+</body></html>
