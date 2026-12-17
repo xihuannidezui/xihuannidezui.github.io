@@ -1,0 +1,19 @@
+---
+layout: article
+title: 笔记与论文
+---
+<input type="search" aria-label="搜索文章" placeholder="搜索标题、作者或分类">
+{% assign entries = site.pages | sort: "path" | reverse %}
+{% assign groups = "notes,papers" | split: "," %}
+{% for g in groups %}
+<section id="{{ g }}"><h2>{% if g == "notes" %}学习笔记{% else %}论文阅读{% endif %}</h2>
+{% for e in entries %}{% assign folder = e.path | split: '/' | first %}{% if folder == g %}
+<a class="item" href="{{ e.url | relative_url | escape }}">{{ e.title | escape }}<span>{{ e.category | escape }} {{ e.venue | escape }} {{ e.authors | escape }}</span></a>
+{% endif %}{% endfor %}
+<p class="meta">暂无匹配文章</p></section>
+{% endfor %}
+<script>
+const input=document.querySelector('input')
+function filter(){for(const s of document.querySelectorAll('section')){let n=0;for(const a of s.querySelectorAll('.item')){const hit=a.textContent.toLowerCase().includes(input.value.trim().toLowerCase());a.style.display=hit?'block':'none';if(hit)n++}s.querySelector('p').hidden=n>0}}
+input.oninput=filter;filter()
+</script>

@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ page.title | escape }} · Wei’s Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:0 6% 100px;max-width:1000px;font:17px/1.95 system-ui,sans-serif;color:#191729;background:#fafaff;overflow-wrap:anywhere;--ac:#6939ce}nav,footer{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:24px 0;border-bottom:1px solid #8884;font-size:15px}nav strong{font-size:21px;letter-spacing:-1px}a{color:var(--ac);text-decoration:none}a:hover{text-decoration:underline}h1{font-size:clamp(32px,5vw,54px);line-height:1.25;letter-spacing:-.04em;margin:14px 0 24px}h2{margin:42px 0 14px;font-size:25px}small{display:block;color:var(--ac);margin-top:58px;font:14px monospace;letter-spacing:.12em}p{margin:18px 0}pre,code{background:#8882;border-radius:6px;padding:3px}pre{padding:18px;overflow:auto}pre code{background:none}img,video{max-width:100%}blockquote{margin:22px 0;border-left:3px solid #8b5cf6;padding-left:20px}table{display:block;overflow:auto;border-collapse:collapse}td,th{border:1px solid #8886;padding:6px 12px}.item{display:block;padding:16px 0;border-bottom:1px solid #8884;font-size:19px;font-weight:600}.item span,.meta{display:block;color:#64617a;font-size:15px;font-weight:400}input{width:100%;padding:14px 18px;border-radius:12px;border:1px solid #8886;font:inherit;background:transparent;color:inherit}footer{margin-top:64px} @media(prefers-color-scheme:dark){body{background:#0d0c14;color:#eeeef6;--ac:#bf9cff}.item span,.meta{color:#b6b3c7}}
+</style>
+<nav><a href="/"><strong>Wei’s Lab</strong></a><div><a href="/reading.html#notes">学习笔记</a>　<a href="/reading.html#papers">论文阅读</a></div></nav>
+<main>
+<small>{% if page.group == "papers" %}PAPER NOTES{% elsif page.group == "notes" %}STUDY NOTES{% else %}LIBRARY{% endif %}</small>
+<h1>{{ page.title | escape }}</h1>
+<div class="meta">{{ page.category | escape }} {{ page.venue | escape }} {{ page.authors | escape }}</div>
+{% if page.source and page.source contains 'https://' %}{% assign prefix = page.source | slice: 0,8 %}{% if prefix == 'https://' %}<a href="{{ page.source | escape }}">阅读原文</a>{% endif %}{% endif %}
+{{ content }}
+</main><footer><a href="/reading.html">全部文章</a><a href="/">返回首页</a></footer></html>

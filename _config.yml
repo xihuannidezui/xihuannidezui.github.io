@@ -1,0 +1,13 @@
+title: "Wei's Lab"
+markdown: kramdown
+defaults:
+  - scope:
+      path: "notes"
+    values:
+      layout: article
+      group: notes
+  - scope:
+      path: "papers"
+    values:
+      layout: article
+      group: papers
